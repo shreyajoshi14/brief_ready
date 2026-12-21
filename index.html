@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BriefReady</title>
+<meta name="claude:search" content="BriefReady turns one pasted client project request into an editable draft brief. It labels each point Confirmed, Unclear or Missing, quotes the original wording, and lists a deliverables checklist and questions to send the client. Looks like a clean proofreading tool with colour-marked highlights. Similar to a scoping or requirements-clarification tool for freelancers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="container nav">
+<a class="brand" href="#top"><i></i>BriefReady</a>
+<nav class="links"><a href="#how">How it works</a><a class="cta" href="#try">Try it now</a></nav>
+</header>
+<main id="top">
+<section class="hero"><div class="container">
+<div>
+<h1>Turn vague client requests into clear briefs.</h1>
+<p class="lede">Paste a project request. BriefReady shows what is confirmed, what is unclear and what is missing, then drafts the brief and the questions for you.</p>
+<div class="btns"><a class="cta" href="#try">Try it now</a><a class="cta o" href="#how">How it works</a></div>
+<p class="trust">Free to use. Your text stays in your browser.</p>
+</div>
+<div class="mock" aria-hidden="true">
+<small>Client request</small>
+<q>Build a modern website quickly.</q>
+<div class="mrow U"><span class="chip">Unclear</span>“modern”</div>
+<div class="mrow U"><span class="chip">Unclear</span>“quickly”</div>
+<div class="mrow M"><span class="chip">Missing</span>Pages, features, deadline</div>
+</div>
+</div></section>
+<section class="band w" id="how"><div class="container">
+<p class="eyebrow">How it works</p>
+<h2>Three steps, no sign-up.</h2>
+<p class="sub">You do not need a walkthrough. Paste, press one button and read the result.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Paste</h3><p>Paste the client’s email or chat message.</p></div>
+<div class="step"><b>2</b><h3>Review</h3><p>See what is Confirmed, Unclear or Missing, with their words quoted.</p></div>
+<div class="step"><b>3</b><h3>Edit and copy</h3><p>Edit the brief, checklist and questions, then copy them.</p></div>
+</div></div></section>
+<section class="band" id="try"><div class="container">
+<p class="eyebrow">Try it</p>
+<h2>Review a request</h2>
+<p class="sub">Paste a request below, or press “Try an example”.</p>
+<div class="card">
+<textarea id="inp" aria-label="Paste the client’s project request" placeholder="Paste the email or chat message here…"></textarea>
+<div class="row">
+<button class="p" id="go">Review request</button>
+<button id="ex">Try an example</button>
+<button id="clr">Clear</button>
+<span class="msg" id="msg" role="status"></span>
+</div>
+</div>
+<section id="res" hidden aria-live="polite">
+<div class="tiles" id="flt"></div>
+<div class="grid">
+<div class="card">
+<h3 class="t">Original wording</h3>
+<div class="orig" id="orig"></div>
+<div class="lg"><span><mark class="C">Underlined green</mark> confirmed</span><span><mark class="U">Underlined amber</mark> unclear</span><span>Missing items are not in the request, so nothing is underlined.</span></div>
+</div>
+<div class="card">
+<h3 class="t">Review</h3>
+<ul id="list"></ul>
+</div>
+</div>
+<div class="card">
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" aria-controls="p-brief" data-tab="brief">Draft brief</button>
+<button role="tab" aria-selected="false" aria-controls="p-chk" data-tab="chk">Deliverables checklist</button>
+<button role="tab" aria-selected="false" aria-controls="p-qs" data-tab="qs">Questions for the client</button>
+</div>
+<div class="panel" id="p-brief" role="tabpanel"><div class="hd"><p>Built from Confirmed points only.</p><div><button data-rs="brief">Reset</button><button class="p" data-cp="brief">Copy</button></div></div><div class="doc" id="d-brief"></div><textarea id="brief" hidden aria-label="Editable draft brief"></textarea></div>
+<div class="panel" id="p-chk" role="tabpanel" hidden><div class="hd"><p>Ticked means the client asked for it. Empty means still to be confirmed.</p><div><button data-rs="chk">Reset</button><button class="p" data-cp="chk">Copy</button></div></div><div class="doc" id="d-chk"></div><textarea id="chk" hidden aria-label="Editable deliverables checklist"></textarea></div>
+<div class="panel" id="p-qs" role="tabpanel" hidden><div class="hd"><p>Most important first. Ready to send.</p><div><button data-rs="qs">Reset</button><button class="p" data-cp="qs">Copy</button></div></div><div class="doc" id="d-qs"></div><textarea id="qs" hidden aria-label="Editable client questions"></textarea></div>
+</div>
+</section>
+</div></section>
+</main>
+<footer><div class="container"><span><b>BriefReady</b>: briefs that only say what the client said.</span><span>Rule-based, so check each item against the original wording.</span></div></footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

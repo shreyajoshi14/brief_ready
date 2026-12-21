@@ -1,0 +1,7 @@
+{
+  "name": "briefready",
+  "version": "0.2.0",
+  "description": "Turns a pasted project request into an editable brief: Confirmed, Unclear and Missing points, quotes, checklist and client questions.",
+  "scripts": { "test": "node --test tests/engine.test.js" },
+  "license": "MIT"
+}
